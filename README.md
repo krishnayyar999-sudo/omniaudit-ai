@@ -1,6 +1,8 @@
 # 🛡️ OmniAudit AI
 **Automated Code Security, Bug Detection & Big-O Complexity Inspector**
 
+**Developed by [Krish Nayyar](https://github.com/krishnayyar999-sudo)** | [LinkedIn](https://www.linkedin.com/in/krish-nayyar-071240420)
+
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://omniaudit-ai.streamlit.app)
 [![YouTube Demo](https://img.shields.io/badge/Video%20Walkthrough-YouTube-red?logo=youtube)](https://youtu.be/clq4xCT2Wpk)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white)](https://www.python.org/)
@@ -37,3 +39,58 @@ void copyInput(char* userInput) {
     char buffer[16];
     strcpy(buffer, userInput); // Unbounded string copy
 }
+```
+
+### OmniAudit AI Output
+* **Security Verdict:** `CRITICAL — Stack Buffer Overflow (CWE-120)`
+* **Complexity:** `Time: O(N)` | `Space: O(1)`
+* **Recommended Fix:** Replace raw `char[]` and `strcpy` with `std::string` to eliminate arbitrary memory overwrite risks.
+
+```cpp
+#include <string>
+
+void copyInput(const std::string& userInput) {
+    std::string buffer = userInput; // Safe, dynamically bounded string copy
+}
+```
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend & Deployment:** Streamlit / Streamlit Community Cloud
+- **AI & Code Reasoning:** Google Gemini API (`google-genai`)
+- **Supported Languages:** C++, Python
+
+---
+
+## ⚙️ Local Installation & Setup
+
+1. **Clone this repository:**
+   ```bash
+   git clone [https://github.com/krishnayyar999-sudo/OmniAudit-AI.git](https://github.com/krishnayyar999-sudo/OmniAudit-AI.git)
+   cd OmniAudit-AI
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Configure your Gemini API Key** inside `.streamlit/secrets.toml`:
+   ```toml
+   GEMINI_API_KEY = "your_api_key_here"
+   ```
+
+4. **Run the application:**
+   ```bash
+   streamlit run app.py
+   ```
+
+---
+
+## 👤 Author
+**Krish Nayyar**  
+B.Tech in Computer Science & Engineering — Guru Nanak Dev University, Amritsar  
+- **GitHub:** [github.com/krishnayyar999-sudo](https://github.com/krishnayyar999-sudo)  
+- **LinkedIn:** [linkedin.com/in/krish-nayyar-071240420](https://www.linkedin.com/in/krish-nayyar-071240420)
+
